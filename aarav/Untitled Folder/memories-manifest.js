@@ -104,5 +104,10 @@ const memoryMedia = [
     "key": "img/WhatsApp Video 2026-12-31 at 10.41.58 AM.mp4",
     "src": "img/WhatsApp%20Video%202026-12-31%20at%2010.41.58%20AM.mp4",
     "kind": "video"
+  },
+  {
+    "key": "img/spe.jpeg",
+    "src": "img/spe.jpeg",
+    "kind": "image"
   }
 ];
