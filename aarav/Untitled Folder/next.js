@@ -72,12 +72,61 @@ function paperTexture() {
   return `url('${texture.toDataURL()}')`;
 }
 
-function buildLantern() {
-  const sides = 24;
-  const rings = [
-    [-.72, .39], [-.695, .433], [-.63, .471], [-.50, .493],
-    [-.24, .501], [.03, .500], [.30, .485], [.49, .452], [.63, .40],
-  ];
+const LANTERN_QUALITY = {
+  high: {
+    sides: 40,
+    rings: [
+      [-.72, .39],
+      [-.695, .433],
+      [-.63, .471],
+      [-.50, .493],
+      [-.24, .501],
+      [.03, .500],
+      [.30, .485],
+      [.49, .452],
+      [.63, .40],
+    ]
+  },
+
+  medium: {
+    sides: 24,
+    rings: [
+      [-.72, .39],
+      [-.63, .471],
+      [-.50, .493],
+      [-.24, .501],
+      [.30, .485],
+      [.49, .452],
+      [.63, .40],
+    ]
+  },
+
+  low: {
+    sides: 16,
+    rings: [
+      [-.72, .39],
+      [-.63, .471],
+      [-.24, .501],
+      [.30, .485],
+      [.49, .452],
+      [.63, .40],
+    ]
+  },
+
+  ultraLow: {
+    sides: 12,
+    rings: [
+      [-.72, .39],
+      [-.50, .493],
+      [-.24, .501],
+      [.30, .485],
+      [.63, .40],
+    ]
+  }
+};
+
+function buildLantern(quality = 'low') {
+  const { sides, rings } = LANTERN_QUALITY[quality];
   const totalHeight = 1.35;
   const halfAngle = Math.PI / sides;
   const pieces = document.createDocumentFragment();
