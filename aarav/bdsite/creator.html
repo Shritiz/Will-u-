@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customize PAIGAAM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="creator-body">
+  <main class="creator-page">
+    <a class="back-link" href="index.html">← view surprise</a>
+    <p class="stage-eyebrow">Creator studio</p>
+    <h1>Make it <em>theirs.</em></h1>
+    <p class="creator-lead">Personalize every part of PAIGAAM, then save it. The recipient experience will use your saved details automatically.</p>
+    <form id="creator-form" class="creator-form">
+      <fieldset><legend>People & unlock</legend><div class="form-grid"><label>Recipient name<input name="recipientName" required></label><label>Sender name<input name="senderName"></label><label>Four-digit passcode<input name="passcode" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label><label>Recipient photo<input name="recipientPhoto" placeholder="F_image.jpeg"><small>Use a file path or hosted image URL.</small></label><label>Upload recipient photo<input type="file" id="recipient-photo-file" accept="image/*"><small>The selected image is saved in this browser for this surprise.</small></label></div></fieldset>
+      <fieldset><legend>Birthday</legend><div class="form-grid"><label>Date<input type="date" name="birthdayDate" required></label><label>Time in IST<input type="time" name="countdownTime"></label><label class="wide">Birthday message<textarea name="birthdayMessage" rows="2"></textarea></label></div></fieldset>
+      <fieldset><legend>Personal letter</legend><div class="form-grid"><label>Greeting<input name="letter.greeting"></label><label>Signature<input name="letter.signature"></label><label class="wide">Main letter<textarea name="letter.body" rows="4"></textarea></label><label class="wide">Closing message<textarea name="letter.closing" rows="3"></textarea></label></div></fieldset>
+      <fieldset><legend>Our song</legend><div class="form-grid"><label>Song title<input name="song.title"></label><label>Song caption<input name="song.caption"></label><label class="wide">Audio file<input type="file" id="song-file" accept="audio/*"><small>The selected audio is saved in this browser for this surprise.</small></label></div></fieldset>
+      <fieldset><legend>Things I love about you</legend><div class="form-grid">${Array.from({ length: 6 }, (_, i) => `<label>Sticky note ${i + 1}<input name="stickyNotes.${i}"></label>`).join('')}${Array.from({ length: 5 }, (_, i) => `<label>Reason ${i + 1}<input name="reasons.${i}"></label>`).join('')}</div></fieldset>
+      <fieldset><legend>Theme</legend><div class="form-grid color-grid"><label>Primary<input type="color" name="theme.primary"></label><label>Secondary<input type="color" name="theme.secondary"></label><label>Background<input type="color" name="theme.background"></label><label>Alt background<input type="color" name="theme.backgroundAlt"></label><label>Accent<input type="color" name="theme.accent"></label></div></fieldset>
+      <div class="creator-actions"><button class="ui-button ui-button--primary" type="submit">SAVE PERSONALIZATION</button><button class="ui-button" type="button" id="reset-form">RESTORE DEFAULTS</button><span id="save-status" role="status"></span></div>
+    </form>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    const form = document.querySelector('#creator-form'); let data = window.PaigaamConfig.read();
+    const get = (path) => path.split('.').reduce((obj, key) => obj?.[key], data);
+    form.querySelectorAll('[name]').forEach((field) => { field.value = get(field.name) ?? ''; });
+    document.querySelector('#song-file').addEventListener('change', (event) => { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { data.song.audioData = reader.result; }; reader.readAsDataURL(file); });
+    document.querySelector('#recipient-photo-file').addEventListener('change', (event) => { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => { data.recipientPhoto = reader.result; form.querySelector('[name="recipientPhoto"]').value = 'Uploaded photo'; }; reader.readAsDataURL(file); });
+    form.addEventListener('submit', (event) => { event.preventDefault(); const next = window.PaigaamConfig.clone(data); form.querySelectorAll('[name]').forEach((field) => { const path = field.name.split('.'); if (path.length === 1) next[path[0]] = field.value; else if (Array.isArray(next[path[0]])) next[path[0]][Number(path[1])] = field.value; else next[path[0]][path[1]] = field.value; }); data = window.PaigaamConfig.save(next); document.querySelector('#save-status').textContent = 'Saved — your surprise is ready.'; });
+    document.querySelector('#reset-form').addEventListener('click', () => { data = window.PaigaamConfig.save(window.PAIGAAM_DEFAULTS); window.location.reload(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sealed birthday letter waiting to be opened.">
+  <title>A Letter for You</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="letter-page">
+    <div class="ambient-glow ambient-glow--one" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--two" aria-hidden="true"></div>
+
+    <section class="letter-scene" aria-labelledby="letter-title">
+      <div class="letter-intro">
+        <a class="back-link" href="main.html">← beginning</a>
+        <p class="eyebrow">A note, just for you</p>
+        <h1 id="letter-title">Something special<br><em>is waiting.</em></h1>
+        <p class="letter-instruction" id="letter-instruction">Click the envelope to open it.</p>
+      </div>
+
+      <div class="envelope-wrap">
+        <button class="envelope-button" id="envelope-button" type="button" aria-label="Open the sealed letter" aria-expanded="false">
+          <span class="envelope" aria-hidden="true">
+            <span class="envelope__back"></span>
+            <span class="envelope__paper">
+              <span class="letter-content">
+                <span class="letter-content__date">A little note</span>
+                <strong>To someone<br>very special,</strong>
+                <span class="letter-content__body">You make ordinary moments feel like little celebrations. I hope this birthday brings you all the warmth, wonder, and happiness you deserve.</span>
+                <span class="letter-content__signoff">With love, always ✿</span>
+              </span>
+            </span>
+            <span class="envelope__front"></span>
+            <span class="envelope__flap"></span>
+            <span class="envelope__ribbon envelope__ribbon--vertical"></span>
+            <span class="envelope__ribbon envelope__ribbon--horizontal">
+              <span class="envelope__ribbon-half envelope__ribbon-half--left"></span>
+              <span class="envelope__ribbon-half envelope__ribbon-half--right"></span>
+            </span>
+            <span class="envelope__seal">
+              <span class="envelope__seal-half envelope__seal-half--left"></span>
+              <span class="envelope__seal-half envelope__seal-half--right"></span>
+            </span>
+          </span>
+        </button>
+        <p class="envelope-caption">sealed with a little love</p>
+      </div>
+
+      <a class="button button--primary letter-continue" href="3.html">
+        <span>Continue</span>
+        <span class="button__arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const envelopeButton = document.querySelector('#envelope-button');
+    const letterInstruction = document.querySelector('#letter-instruction');
+
+    envelopeButton.addEventListener('click', () => {
+      if (envelopeButton.classList.contains('envelope-button--opened')) return;
+      envelopeButton.classList.add('envelope-button--opened');
+      envelopeButton.setAttribute('aria-expanded', 'true');
+      envelopeButton.setAttribute('aria-label', 'Letter opened');
+      letterInstruction.textContent = 'A little message, from the heart.';
+    });
+  </script>
+</body>
+</html>

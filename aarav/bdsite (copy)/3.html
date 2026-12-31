@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A birthday countdown, made with love.">
+  <title>Counting Down to You</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="countdown-page">
+    <div class="ambient-glow ambient-glow--one" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--two" aria-hidden="true"></div>
+
+    <section class="countdown-shell" aria-labelledby="countdown-title">
+      <div class="countdown-intro">
+        <a class="back-link" href="main.html">← beginning</a>
+        <p class="eyebrow">A date worth waiting for</p>
+        <h1 id="countdown-title">Counting down<br><em>to your day.</em></h1>
+        <p class="countdown-description">Every little moment brings us closer to another beautiful chapter.</p>
+      </div>
+
+      <div class="calendar-card">
+        <div class="calendar-card__topline">
+          <span class="calendar-card__label">Save the date</span>
+          <span class="calendar-card__flower" aria-hidden="true">✿</span>
+        </div>
+        <div class="calendar-date" aria-hidden="true">
+          <span class="calendar-date__month" id="date-month">YOUR MONTH</span>
+          <strong class="calendar-date__day" id="date-day">00</strong>
+          <span class="calendar-date__year" id="date-year">0000</span>
+        </div>
+        <div class="calendar-rule" aria-hidden="true"></div>
+        <p class="calendar-date__weekday" id="date-weekday">A special day</p>
+        <p class="calendar-date__time" id="date-time">00:00 IST</p>
+
+        <div class="countdown-grid" aria-live="polite" aria-atomic="true">
+          <div class="countdown-unit"><strong id="days">00</strong><span>days</span></div>
+          <div class="countdown-unit"><strong id="hours">00</strong><span>hours</span></div>
+          <div class="countdown-unit"><strong id="minutes">00</strong><span>minutes</span></div>
+          <div class="countdown-unit"><strong id="seconds">00</strong><span>seconds</span></div>
+        </div>
+        <p class="countdown-message" id="countdown-message">The waiting is part of the magic.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /*
+      ================= DATE CONFIGURATION =================
+      Edit only these values. The countdown always interprets them as IST
+      (India Standard Time, UTC+05:30), regardless of the visitor's location.
+
+      Example: 18 April 2027 at 8:30 PM IST
+      TARGET_YEAR = 2027
+      TARGET_MONTH = 4
+      TARGET_DAY = 18
+      TARGET_HOUR = 20
+      TARGET_MINUTE = 30
+      =======================================================
+    */
+    const TARGET_YEAR = 2027;
+    const TARGET_MONTH = 2; // 1 = January, 12 = December
+    const TARGET_DAY = 19;
+    const TARGET_HOUR = 0; // 0–23; use 20 for 8 PM
+    const TARGET_MINUTE = 0;
+    const TARGET_SECOND = 0;
+
+    // IST is UTC+05:30. Date.UTC lets us calculate consistently on every device.
+    const IST_OFFSET_MINUTES = 330;
+    const targetDate = new Date(Date.UTC(
+      TARGET_YEAR,
+      TARGET_MONTH - 1,
+      TARGET_DAY,
+      TARGET_HOUR,
+      TARGET_MINUTE,
+      TARGET_SECOND
+    ) - IST_OFFSET_MINUTES * 60 * 1000);
+
+    // Format the date in IST, not the visitor's local timezone.
+    const istFormatter = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      month: 'long', day: 'numeric', year: 'numeric', weekday: 'long'
+    });
+    const dateParts = istFormatter.formatToParts(targetDate);
+    const getPart = (type) => dateParts.find((part) => part.type === type)?.value ?? '';
+    const targetTime = new Intl.DateTimeFormat('en-IN', {
+      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true
+    }).format(targetDate);
+
+    document.querySelector('#date-month').textContent = getPart('month');
+    document.querySelector('#date-day').textContent = getPart('day');
+    document.querySelector('#date-year').textContent = getPart('year');
+    document.querySelector('#date-weekday').textContent = getPart('weekday');
+    document.querySelector('#date-time').textContent = `${targetTime} IST`;
+
+    const units = {
+      days: document.querySelector('#days'),
+      hours: document.querySelector('#hours'),
+      minutes: document.querySelector('#minutes'),
+      seconds: document.querySelector('#seconds')
+    };
+    const message = document.querySelector('#countdown-message');
+
+    function updateCountdown() {
+      const difference = targetDate.getTime() - Date.now();
+      const remaining = Math.max(0, difference);
+      const seconds = Math.floor(remaining / 1000);
+      const days = Math.floor(seconds / 86400);
+      const hours = Math.floor((seconds % 86400) / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+
+      units.days.textContent = String(days).padStart(2, '0');
+      units.hours.textContent = String(hours).padStart(2, '0');
+      units.minutes.textContent = String(minutes).padStart(2, '0');
+      units.seconds.textContent = String(seconds % 60).padStart(2, '0');
+
+      if (difference <= 0) {
+        message.textContent = 'It is finally here — let the celebrating begin!';
+      }
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

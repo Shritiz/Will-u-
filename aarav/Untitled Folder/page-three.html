@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Three wishes · Midnight Post</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page celestial-page firework-page">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="flights" id="flights" aria-hidden="true"></div>
+    <canvas id="firework-sparks" aria-hidden="true"></canvas>
+    <header><div class="brand">✦ &nbsp; Midnight Post</div><span class="edition">New Year’s Eve · 2026</span></header>
+    <main class="firework-stage">
+      <section class="firework-copy" aria-label="New Year wishes">
+        <div class="eyebrow">Three wishes for the new year</div>
+        <h1 class="firework-wish" id="firework-wish" aria-live="polite" aria-atomic="true">Make a wish</h1>
+      </section>
+      <div class="bouquet" id="bouquet" role="group" aria-label="Firework bouquet"></div>
+      <p class="firework-help" id="firework-help">Light each rocket to reveal a wish.</p>
+      <a class="button firework-continue" id="firework-continue" href="page-four.html" hidden>Turn the page <span aria-hidden="true">→</span></a>
+      <noscript><p>The firework wishes need JavaScript to launch.</p><a class="button" href="page-four.html">Turn the page →</a></noscript>
+    </main>
+    <footer><span class="chapter">03 / The fireworks</span><a class="chapter-back" href="next.html">Back to the lantern</a></footer>
+  </div>
+  <script src="celestial-sky.js"></script>
+  <script src="page-three.js"></script>
+</body>
+</html>

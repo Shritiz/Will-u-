@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A light for you · Midnight Post</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page celestial-page lantern-page" id="lantern-page">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="flights" id="flights" aria-hidden="true"></div>
+    <header>
+      <div class="brand">✦ &nbsp; Midnight Post</div>
+      <span class="edition">New Year’s Eve · 2026</span>
+    </header>
+
+    <main>
+      <article class="letter lantern-letter" id="lantern-letter">
+        <div class="eyebrow">A note from your person</div>
+        <!-- Replace the title, note, and sign-off here. -->
+        <h1 tabindex="-1">A light for you</h1>
+        <p class="lantern-note">I hope this year brings you more days you wish would last a little longer. And on the days you’d rather forget, I hope someone is there to walk home with you.</p>
+        <p class="lantern-signoff">With love,<br>Your person</p>
+        <a class="button" href="page-three.html">Turn the page <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+      </article>
+    </main>
+
+    <footer>
+      <span class="chapter">02 / The lantern</span>
+      <div class="steps" aria-hidden="true"><b></b><b class="on"></b><b></b></div>
+    </footer>
+
+    <button type="button" class="release-screen" id="release-screen" hidden>
+      <span class="lantern-halo" aria-hidden="true"></span>
+      <span class="release-intro">I wrote you something</span>
+      <span class="lantern-flight" aria-hidden="true">
+        <span class="lantern-model" id="lantern-model"></span>
+      </span>
+      <span class="release-cue"><span aria-hidden="true">↑</span> Release the lantern</span>
+    </button>
+  </div>
+  <script src="celestial-sky.js"></script>
+  <script src="next.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small birthday journey made with love.">
+  <title>A Little Birthday Garden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="welcome-page">
+    <div class="ambient-glow ambient-glow--one" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--two" aria-hidden="true"></div>
+
+    <section class="welcome-layout" aria-labelledby="welcome-title">
+      <div class="portrait-stage">
+        <div class="floral-frame">
+          <div class="photo-window">
+            <img
+              class="photo-image"
+              src="F_image.jpeg"
+              alt="A fantastical clockwork character wearing a top hat and jeweled crown in a glowing purple forest."
+            >
+          </div>
+        </div>
+        <p class="portrait-caption">A little wonder to begin the story</p>
+      </div>
+
+      <div class="welcome-copy">
+        <p class="eyebrow">A tiny garden of wishes</p>
+        <h1 id="welcome-title">Happy birthday,<br><em>beautiful soul.</em></h1>
+        <div class="dial-pad" aria-labelledby="dial-pad-title">
+          <div class="dial-pad__header">
+            <p class="dial-pad__label" id="dial-pad-title">A little secret</p>
+            <span class="dial-pad__flower" aria-hidden="true">✿</span>
+          </div>
+
+          <div class="code-display" aria-label="Entered code" aria-live="polite">
+            <span class="code-digit" data-code-digit="0">*</span>
+            <span class="code-digit" data-code-digit="1">*</span>
+            <span class="code-digit" data-code-digit="2">*</span>
+            <span class="code-digit" data-code-digit="3">*</span>
+          </div>
+
+          <p class="dial-pad__message" id="dial-pad-message" aria-live="polite">A tiny secret awaits.</p>
+
+          <div class="dial-pad__keys" aria-label="Number pad">
+            <button class="dial-key" type="button" data-key="1">1</button>
+            <button class="dial-key" type="button" data-key="2">2</button>
+            <button class="dial-key" type="button" data-key="3">3</button>
+            <button class="dial-key" type="button" data-key="4">4</button>
+            <button class="dial-key" type="button" data-key="5">5</button>
+            <button class="dial-key" type="button" data-key="6">6</button>
+            <button class="dial-key" type="button" data-key="7">7</button>
+            <button class="dial-key" type="button" data-key="8">8</button>
+            <button class="dial-key" type="button" data-key="9">9</button>
+            <button class="dial-key dial-key--utility" type="button" data-action="clear">clear</button>
+            <button class="dial-key" type="button" data-key="0">0</button>
+            <button class="dial-key dial-key--utility" type="button" data-action="backspace" aria-label="Delete last digit">⌫</button>
+          </div>
+
+          <a class="button button--primary button--continue" id="continue-button" href="2.html" hidden>
+            <span>Look around</span>
+            <span class="button__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* Set the four-digit password here. Keep it as a string so leading zeroes work. */
+    const SECRET_CODE = '4421';
+    const enteredCode = [];
+    const codeDigits = document.querySelectorAll('[data-code-digit]');
+    const message = document.querySelector('#dial-pad-message');
+    const continueButton = document.querySelector('#continue-button');
+
+    function updateCodeDisplay() {
+      codeDigits.forEach((digit, index) => {
+        digit.textContent = enteredCode[index] ? '★' : '*';
+        digit.classList.toggle('code-digit--filled', Boolean(enteredCode[index]));
+      });
+    }
+
+    function checkCode() {
+      const currentCode = enteredCode.join('');
+      const isCorrect = currentCode === SECRET_CODE;
+
+      continueButton.hidden = !isCorrect;
+      if (isCorrect) {
+        message.textContent = 'The garden is open. Come on in.';
+        message.className = 'dial-pad__message dial-pad__message--success';
+      } else if (enteredCode.length === 4) {
+        message.textContent = 'That is not quite it. Try again.';
+        message.className = 'dial-pad__message dial-pad__message--error';
+      } else {
+        message.textContent = 'A tiny secret awaits.';
+        message.className = 'dial-pad__message';
+      }
+    }
+
+    function enterDigit(value) {
+      if (enteredCode.length < 4) {
+        enteredCode.push(value);
+        updateCodeDisplay();
+        checkCode();
+      }
+    }
+
+    document.querySelectorAll('[data-key]').forEach((key) => {
+      key.addEventListener('click', () => enterDigit(key.dataset.key));
+    });
+
+    document.querySelector('[data-action="clear"]').addEventListener('click', () => {
+      enteredCode.length = 0;
+      updateCodeDisplay();
+      checkCode();
+    });
+
+    document.querySelector('[data-action="backspace"]').addEventListener('click', () => {
+      enteredCode.pop();
+      updateCodeDisplay();
+      checkCode();
+    });
+
+    // Keyboard support: number keys enter digits, Backspace deletes, Escape clears.
+    document.addEventListener('keydown', (event) => {
+      if (/^\\d$/.test(event.key)) enterDigit(event.key);
+      if (event.key === 'Backspace') document.querySelector('[data-action="backspace"]').click();
+      if (event.key === 'Escape') document.querySelector('[data-action="clear"]').click();
+    });
+
+    updateCodeDisplay();
+  </script>
+</body>
+</html>

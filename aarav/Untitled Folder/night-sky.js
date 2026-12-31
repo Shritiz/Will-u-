@@ -1,0 +1,13 @@
+function startNightSky() {
+  const sky = document.getElementById("sky");
+  const flights = document.getElementById("flights");
+  function draw(){const w=sky.clientWidth,h=sky.clientHeight,d=Math.min(devicePixelRatio||1,2);sky.width=w*d;sky.height=h*d;const g=sky.getContext('2d');g.scale(d,d);let seed=87;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+// A dusty diagonal belt of stars, with a few brighter four-point stars.
+for(let i=0;i<Math.min(1700,w*1.35);i++){let x=rand()*w,y=rand()*h;const belt=i%2===0;if(belt)y=h*(.65-.5*x/w+(rand()+rand()+rand()-1.5)*.24);let r=.22+rand()*(belt?.62:1.05);g.fillStyle=`rgba(246,225,248,${.15+rand()*.66})`;g.beginPath();g.arc(x,y,r,0,7);g.fill();if(!belt&&i%77===1){g.fillRect(x-.45,y-3.5,.9,7);g.fillRect(x-3.5,y-.45,7,.9)}}
+// A small crescent cut from its own transparent layer.
+let mx=w*.79,my=Math.max(102,h*.17),r=Math.min(23,w*.029);g.save();g.translate(mx,my);g.rotate(-.42);g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.arc(r*.43,-r*.26,r*.88,0,2*Math.PI,true);g.clip('evenodd');g.beginPath();g.arc(0,0,r,0,2*Math.PI);g.fillStyle='#ffe4bd';g.fill();g.restore();
+for(let j=0;j<3;j++){g.fillStyle=['#453854','#32283f','#201c31'][j];const ridge=x=>h-(.15-j*.04)*h+Math.sin(x/w*10+j*2)*h*.022+Math.cos(x/w*18+j)*h*.012;g.beginPath();g.moveTo(0,h);for(let x=0;x<w+5;x+=4)g.lineTo(x,ridge(x));g.lineTo(w,h);g.fill();for(let x=0;x<w;){let y=ridge(x)+2,ht=(4+rand()*13)*(1+j*.17),b=ht*.19;g.beginPath();g.moveTo(x-b,y);g.lineTo(x,y-ht);g.lineTo(x+b,y);g.fill();x+=2+rand()*4}}}
+new ResizeObserver(draw).observe(sky);draw();
+const positions=[3,8,13,16,21,25,29,33,37,41,48,54,59,64,69,73,77,81,85,89,93,97];positions.forEach((x,i)=>{const el=document.createElement('div'),t=28+(i*7)%24,outer=x<24||x>76,sz=outer?18+(i*17)%39:8+i%6;let phase=((i*37+27)%93)/100;el.className='lamp';el.style.cssText=`--x:${x}%;--w:${sz}px;--t:${t}s;--delay:${-phase*t}s;--tilt:${(i*7)%19-9}deg;opacity:${outer?.92:.52}`;el.innerHTML=`<svg viewBox="0 0 52 72" aria-hidden="true"><defs><linearGradient id="p${i}" x2=".28" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#dd795d"/><stop offset=".38" stop-color="#ffa469"/><stop offset=".78" stop-color="#ffd789"/><stop offset="1" stop-color="#fff1bb"/></linearGradient></defs><path d="M5 8Q23 1 46 7Q51 29 44 48L36 63Q25 69 16 62L7 46Q2 27 5 8Z" fill="url(#p${i})"/><path d="M5 8Q24 13 46 7M14 8Q11 34 20 62M38 9Q42 35 32 63M6 30Q23 34 47 29M7 45Q27 49 45 44" fill="none" stroke="#9c573b" stroke-opacity=".4" stroke-width=".9"/><ellipse cx="26" cy="62.5" rx="10" ry="3.2" fill="#c17648"/><ellipse cx="26" cy="62" rx="6.4" ry="1.9" fill="#ffeab4"/></svg>`;flights.append(el)});
+  flights.classList.add("lit");
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Promises for 2027 · Midnight Post</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page celestial-page promise-page">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="flights" id="flights" aria-hidden="true"></div>
+    <canvas class="promise-confetti" id="promise-confetti" aria-hidden="true"></canvas>
+    <header><div class="brand">✦ &nbsp; Midnight Post</div><span class="edition">New Year’s Eve · 2026</span></header>
+    <main class="promise-main">
+      <section class="promise-stage" id="promise-stage" aria-labelledby="promise-heading">
+        <div class="promise-title">
+          <p class="eyebrow">A little more than a wish</p>
+          <h1 id="promise-heading">What I promise you <em>in <span id="promise-year">2027</span></em></h1>
+        </div>
+        <div class="promise-paper-space">
+          <div class="promise-paper" id="promise-paper" hidden>
+            <span class="paper-star" aria-hidden="true">✦</span>
+            <p id="promise-text" aria-live="polite" aria-atomic="true"></p>
+            <span class="promise-count" id="promise-count" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="promise-activation">
+          <button type="button" class="party-popper" id="party-popper" aria-label="Pop to reveal the first promise" aria-disabled="true">
+            <svg viewBox="0 0 114 204" aria-hidden="true">
+              <defs>
+                <linearGradient id="pop-paper"><stop stop-color="#50368a"/><stop offset=".24" stop-color="#976ed0"/><stop offset=".44" stop-color="#c4a5ee"/><stop offset=".65" stop-color="#9971d1"/><stop offset="1" stop-color="#593c96"/></linearGradient>
+                <linearGradient id="pop-foil"><stop stop-color="#b67f37"/><stop offset=".3" stop-color="#ffedaa"/><stop offset=".54" stop-color="#f9d976"/><stop offset="1" stop-color="#a46d31"/></linearGradient>
+                <linearGradient id="pop-cap" x2="0" y2="1"><stop stop-color="#fff7db"/><stop offset="1" stop-color="#d6af6c"/></linearGradient>
+                <clipPath id="pop-clip"><rect x="38" y="21" width="38" height="153" rx="4"/></clipPath>
+              </defs>
+              <path class="popper-string" d="M57 172c0 9 8 13 6 20-2 7-12 7-13 1-1-4 3-6 5-4" fill="none" stroke="#ffe9ad" stroke-width="1.9" stroke-linecap="round"/>
+              <rect x="38" y="21" width="38" height="153" rx="5" fill="url(#pop-paper)"/>
+              <g fill="url(#pop-foil)" clip-path="url(#pop-clip)">
+                <path d="M37 46q23-1 43-21v9Q59 55 37 56Z M37 76q23-1 43-21v9Q59 85 37 86Z M37 106q23-1 43-21v9q-21 21-43 22Z M37 136q23-1 43-21v9q-21 21-43 22Z M37 166q23-1 43-21v9q-21 21-43 22Z"/>
+              </g>
+              <path d="M47 29v135" stroke="#ffe5d9" stroke-opacity=".28" stroke-linecap="round"/>
+              <path d="M37 160q20 7 40 0v12q-20 10-40 0Z" fill="url(#pop-foil)"/>
+              <ellipse cx="57" cy="22" rx="21" ry="8" fill="url(#pop-foil)"/>
+              <ellipse class="popper-opening" cx="57" cy="20.4" rx="17" ry="4.6" fill="#382453"/>
+              <ellipse class="popper-cap" cx="57" cy="19.5" rx="17" ry="4.6" fill="url(#pop-cap)"/>
+            </svg>
+            <span class="popper-origin" id="popper-origin" aria-hidden="true"></span>
+          </button>
+          <p class="promise-cue" id="promise-cue">Pop to reveal a promise</p>
+        </div>
+        <div class="promise-actions">
+          <a class="button promise-continue" id="promise-continue" href="#toast" hidden><span id="promise-button-text">My toast to you</span><span aria-hidden="true">→</span></a>
+        </div>
+        <noscript><p class="promise-cue">Enable JavaScript to reveal the promises.</p></noscript>
+      </section>
+      <section class="toast-scene" id="toast-scene" aria-labelledby="toast-title" hidden>
+        <div class="toast-composition">
+          <div class="toast-copy">
+            <h2 id="toast-title" tabindex="-1">My first toast of 2027</h2>
+            <p class="toast-dedication">is to you<span id="toast-addressee" hidden>, <bdi id="toast-recipient"></bdi></span>.</p>
+            <p class="toast-note">And to every dream<br>I have for us in 2027.</p>
+          </div>
+          <svg class="toast-glasses" id="toast-glasses" viewBox="0 0 350 322" aria-hidden="true">
+            <defs>
+              <linearGradient id="flute-glass" x1="0" x2="1" y1="0" y2="0">
+                <stop stop-color="#dcecff" stop-opacity=".32"/><stop offset=".13" stop-color="#a5cafa" stop-opacity=".13"/>
+                <stop offset=".43" stop-color="#bad4ff" stop-opacity=".025"/><stop offset=".78" stop-color="#c5d9fc" stop-opacity=".09"/><stop offset="1" stop-color="#fff1e1" stop-opacity=".28"/>
+              </linearGradient>
+              <linearGradient id="flute-edge" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#f1f8ff" stop-opacity=".86"/><stop offset=".44" stop-color="#b6cdf5" stop-opacity=".42"/><stop offset=".72" stop-color="#fff2db" stop-opacity=".72"/><stop offset="1" stop-color="#b5ccf2" stop-opacity=".4"/>
+              </linearGradient>
+              <linearGradient id="flute-wine" x1=".12" y1="0" x2=".83" y2="1">
+                <stop stop-color="#fff1b2" stop-opacity=".88"/><stop offset=".3" stop-color="#f4cf75" stop-opacity=".78"/><stop offset=".76" stop-color="#e5a542" stop-opacity=".91"/><stop offset="1" stop-color="#f9cc77" stop-opacity=".84"/>
+              </linearGradient>
+              <linearGradient id="flute-surface" x1="0" y1=".3" x2="1" y2=".8">
+                <stop stop-color="#fff4cf" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf77" stop-opacity=".62"/>
+              </linearGradient>
+              <linearGradient id="flute-stem" x1="0" y1="0" x2="1" y2="0">
+                <stop stop-color="#b5cdf6" stop-opacity=".37"/><stop offset=".33" stop-color="#f0f7ff" stop-opacity=".85"/><stop offset=".59" stop-color="#a1bcea" stop-opacity=".14"/><stop offset="1" stop-color="#e7efff" stop-opacity=".62"/>
+              </linearGradient>
+              <radialGradient id="toast-glow"><stop stop-color="#efbd8f" stop-opacity=".2"/><stop offset=".61" stop-color="#c893b3" stop-opacity=".12"/><stop offset="1" stop-color="#b795e0" stop-opacity="0"/></radialGradient>
+              <radialGradient id="clink-flare"><stop stop-color="#fffdf0"/><stop offset=".2" stop-color="#ffe1a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffc36a" stop-opacity="0"/></radialGradient>
+              <path id="flute-bowl" d="M-24-214C-24-191-24.5-161-21.5-143C-18.5-125-10-113-2.6-110Q0-108 2.6-110C10-113 18.5-125 21.5-143C24.5-161 24-191 24-214Z"/>
+              <clipPath id="flute-clip"><use href="#flute-bowl"/></clipPath>
+              <clipPath id="flute-liquid-clip"><path d="M-25-177Q0-184 25-177V-107H-25Z"/></clipPath>
+              <g id="flute-art">
+                <ellipse cx="0" cy="0" rx="27" ry="5" fill="#c3d8fa" fill-opacity=".15" stroke="url(#flute-edge)" stroke-width=".8"/>
+                <path d="M-24 1Q0 8 24 1M-15-2Q-7-4 0-4" fill="none" stroke="#e9f4ff" stroke-opacity=".58" stroke-width=".55"/>
+                <path d="M-2.8-111H2.8C1.1-87 2-24 1.8-11Q1.8-3 10-2Q0 1-10-2Q-1.8-3-1.8-11C-2-24-1.1-87-2.8-111Z" fill="url(#flute-stem)"/>
+                <use href="#flute-bowl" fill="url(#flute-glass)"/>
+                <g clip-path="url(#flute-clip)">
+                  <path d="M-25-177Q0-185 25-177V-106H-25Z" fill="url(#flute-wine)"/>
+                  <ellipse cx="0" cy="-177" rx="24" ry="4.25" fill="url(#flute-surface)" stroke="#fff0b3" stroke-opacity=".64" stroke-width=".65"/>
+                  <g clip-path="url(#flute-liquid-clip)" fill="#fff8d5">
+                    <circle class="toast-bubble" cx="-8" cy="-127" r=".9" style="--rise:-49px;--bubble-time:3.6s;--bubble-delay:-1.1s"/>
+                    <circle class="toast-bubble" cx="7" cy="-125" r=".8" style="--rise:-52px;--bubble-time:4.2s;--bubble-delay:-3.1s"/>
+                    <circle class="toast-bubble" cx="3" cy="-135" r="1.04" style="--rise:-41px;--bubble-time:3.1s;--bubble-delay:-2.3s"/>
+                    <circle class="toast-bubble" cx="-12" cy="-140" r=".67" style="--rise:-37px;--bubble-time:3.7s;--bubble-delay:-1.6s"/>
+                    <circle class="toast-bubble" cx="11" cy="-145" r=".64" style="--rise:-32px;--bubble-time:4.6s;--bubble-delay:-4.2s"/>
+                  </g>
+                  <path d="M-20-210C-21-190-20-164-17-149M-15-207q-1 15 0 20M18-204q1 21 0 38" fill="none" stroke="#f6f9ff" stroke-opacity=".64" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M-14-148q4 18 12 28" fill="none" stroke="#fff3d0" stroke-width="1.1" stroke-opacity=".37" stroke-linecap="round"/>
+                </g>
+                <use href="#flute-bowl" fill="none" stroke="url(#flute-edge)" stroke-width=".95"/>
+                <ellipse cx="0" cy="-214" rx="24" ry="4.6" fill="#d8e8ff" fill-opacity=".085" stroke="url(#flute-edge)" stroke-width=".95"/>
+                <path class="toast-rim-glint" d="M-23-214q3-3 15-4m19 8q9-1 12-3" fill="none" stroke="#fdf7e5" stroke-width="1.2" stroke-linecap="round"/>
+              </g>
+            </defs>
+            <ellipse class="toast-ambient" cx="175" cy="163" rx="168" ry="150" fill="url(#toast-glow)"/>
+            <g class="toast-float"><g id="flute-left"><use href="#flute-art"/></g></g>
+            <g class="toast-float toast-float-right"><g id="flute-right"><use href="#flute-art"/></g></g>
+            <g class="toast-motes" fill="#ffe3a5"><circle cx="113" cy="58" r="1.2"/><circle cx="162" cy="20" r="1"/><circle cx="200" cy="43" r=".9"/><circle cx="250" cy="57" r="1.25"/><path d="M228 22l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/></g>
+            <g id="toast-sparks"></g>
+          </svg>
+        </div>
+        <div class="toast-actions"><a class="button toast-continue" id="toast-continue" href="#memories" hidden>Turn the page <span aria-hidden="true">→</span></a></div>
+      </section>
+      <section class="memory-scene" id="memory-scene" aria-labelledby="memory-title" hidden>
+        <h2 id="memory-title" tabindex="-1">More of these, <em>in 2027.</em></h2>
+        <div class="memory-field" id="memory-field">
+          <div class="memory-gallery" id="memory-gallery" role="group" aria-label="Revealed memories"></div>
+          <div class="memory-lantern" id="memory-lantern">
+            <div class="memory-float">
+              <div class="memory-shade" aria-hidden="true">
+                <svg viewBox="0 0 40 40"><path d="M20 32C16 28 5 21 5 13c0-8 11-10 15-2 4-8 15-6 15 2 0 8-11 15-15 19Z"/></svg>
+              </div>
+              <div class="memory-pendulum">
+                <button class="memory-heart" id="memory-heart" type="button" aria-label="Reveal the next memory" aria-disabled="true">
+                  <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C15 29 4 22 4 14c0-9 12-11 16-3 4-8 16-6 16 3 0 8-11 15-16 20Z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="memory-sparks" id="memory-sparks" aria-hidden="true"></div>
+        </div>
+        <p class="memory-cue" id="memory-cue" role="status"></p>
+        <div class="memory-actions"><a class="button toast-continue" id="memory-continue" href="#midnight" hidden>Turn the page <span aria-hidden="true">→</span></a></div>
+      </section>
+      <section class="midnight-scene" id="midnight-scene" aria-labelledby="midnight-title" hidden>
+        <div class="eyebrow">Until next time</div>
+        <h2 id="midnight-title" tabindex="-1">Happy New Year</h2>
+        <p>May the good things find you.</p>
+        <a class="button" href="index.html">Back to the beginning <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer><span class="chapter" id="promise-chapter">04 / The promises</span><a class="chapter-back" id="promise-back" href="page-three.html">Back to the fireworks</a></footer>
+  </div>
+  <script src="celestial-sky.js"></script>
+  <script src="toast.js"></script>
+  <script src="memories.js"></script>
+  <script src="page-four.js"></script>
+</body>
+</html>

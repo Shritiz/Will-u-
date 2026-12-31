@@ -1,0 +1,13 @@
+{
+  "name": "Alex",
+  "fireworks": {
+    "mode": "manual",
+    "wishes": ["beautiful beginning", "keep shining", "dreamy days ahead"]
+  },
+  "promises": {
+    "year": 2027,
+    "messages": ["Always make time for you", "Be there when you need me", "Love you more"],
+    "buttonText": "My toast to you",
+    "fonts": { "heading": "rounded", "note": "classic" }
+  }
+}
