@@ -106,8 +106,8 @@ const memoryMedia = [
     "kind": "video"
   },
   {
-    "key": "img/spe.jpeg",
-    "src": "img/spe.jpeg",
+    "key": "img/spe cial.jpeg",
+    "src": "img/spe%20cial.jpeg",
     "kind": "image"
   }
 ];
