@@ -73,7 +73,7 @@ function paperTexture() {
 }
 
 function buildLantern() {
-  const sides = 40;
+  const sides = 24;
   const rings = [
     [-.72, .39], [-.695, .433], [-.63, .471], [-.50, .493],
     [-.24, .501], [.03, .500], [.30, .485], [.49, .452], [.63, .40],
